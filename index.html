@@ -1,0 +1,129 @@
+git --version<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rubik's Cube Solver Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/cubejs@1.3.2/lib/cube.min.js"
+    ></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Scan. Verify. Solve.</p>
+        <h1>Rubik's Cube Camera Solver</h1>
+        <p class="hero-copy">
+          Capture all 6 faces with your camera or upload photos. The app reads
+          sticker colors, lets you correct anything quickly, then gives you the
+          solution one move at a time.
+        </p>
+      </header>
+
+      <main class="layout">
+        <section class="panel capture-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">1. Capture the cube</p>
+              <h2>Use your camera or upload a face image</h2>
+            </div>
+            <div class="face-pill" id="active-face-pill">Face: U</div>
+          </div>
+
+          <div class="instructions">
+            <p>
+              Capture in this order:
+              <strong>U, R, F, D, L, B</strong>. Keep the face square inside
+              the overlay and make sure the full 3x3 face is visible.
+            </p>
+            <p class="subtle">
+              Tip: good lighting helps. You can fix any wrong sticker colors in
+              the next step.
+            </p>
+          </div>
+
+          <div class="camera-stage">
+            <video id="camera-feed" autoplay playsinline muted></video>
+            <canvas id="capture-canvas" hidden></canvas>
+            <div class="grid-overlay" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <label>
+              Face
+              <select id="face-select"></select>
+            </label>
+            <button id="start-camera-button" type="button">Start camera</button>
+            <button id="capture-button" type="button">Capture face</button>
+            <label class="upload-button">
+              Upload image
+              <input id="image-upload" type="file" accept="image/*" />
+            </label>
+          </div>
+        </section>
+
+        <section class="panel workflow-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">2. Verify sticker colors</p>
+              <h2>Tap any square to correct the detected color</h2>
+            </div>
+          </div>
+
+          <div class="palette" id="palette"></div>
+          <div class="face-grid-list" id="face-grid-list"></div>
+          <button id="solve-button" class="solve-button" type="button">
+            Solve cube
+          </button>
+          <p id="status-message" class="status-message" role="status"></p>
+        </section>
+
+        <section class="panel solution-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">3. Follow the guide</p>
+              <h2>Step-by-step solving moves</h2>
+            </div>
+          </div>
+
+          <div id="solution-empty" class="solution-empty">
+            Capture all six faces to generate a solution.
+          </div>
+
+          <div id="solution-content" class="solution-content hidden">
+            <div class="solution-summary">
+              <div>
+                <p class="summary-label">Current move</p>
+                <h3 id="current-move">-</h3>
+              </div>
+              <div>
+                <p class="summary-label">Progress</p>
+                <h3 id="progress-copy">0 / 0</h3>
+              </div>
+            </div>
+
+            <p id="move-help" class="move-help"></p>
+
+            <div class="solution-controls">
+              <button id="prev-step-button" type="button">Previous</button>
+              <button id="next-step-button" type="button">Next</button>
+            </div>
+
+            <ol id="solution-list" class="solution-list"></ol>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
